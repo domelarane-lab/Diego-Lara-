@@ -1,0 +1,13 @@
+{
+  "name": "nexo-equipo",
+  "version": "1.0.0",
+  "description": "Tareas, equipo y mensajes con Nexo, el asistente de la empresa",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 pruebas/lenguaje.test.js pruebas/app.test.js"
+  },
+  "dependencies": { "nodemailer": "^10.6.7" }
+}

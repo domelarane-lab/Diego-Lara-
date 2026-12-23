@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: nexo
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /salud
+    disk: { name: datos, mountPath: /var/data, sizeGB: 1 }
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: CARPETA_DATOS, value: /var/data }
+      - { key: CLAVE_SECRETA, generateValue: true }
+      - { key: MODO_PRUEBA, value: "1" }
+      - { key: URL_PUBLICA, sync: false }
+      - { key: CODIGO_REGISTRO, sync: false }
+      - { key: GMAIL_USUARIO, sync: false }
+      - { key: GMAIL_CLAVE_APP, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: NEXO_WHATSAPP_ID, sync: false }
+      - { key: NEXO_WHATSAPP_TOKEN, sync: false }
